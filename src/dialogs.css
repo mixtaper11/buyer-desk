@@ -1,0 +1,270 @@
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  border: none;
+  background: var(--card);
+  border-radius: 22px;
+  font: inherit;
+  color: var(--ink);
+  padding: 0;
+  width: min(520px, calc(100% - 32px));
+  max-width: none;
+  box-shadow: 0 20px 82px #1124443b;
+  overflow: hidden;
+  max-height: calc(100% - 42px);
+}
+dialog::backdrop {
+  background: #101f3c66;
+  backdrop-filter: blur(3px);
+}
+dialog[open] {
+  animation: open-modal 0.16s ease-out;
+}
+@keyframes open-modal {
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+dialog.large-modal {
+  width: min(800px, calc(100% - 32px));
+}
+.dialog-inner {
+  max-height: calc(100svh - 44px);
+  display: flex;
+  flex-direction: column;
+}
+.dialog-head {
+  padding: 21px var(--pad) 19px;
+  border-bottom: 1px solid var(--line);
+}
+.dialog-head h2 {
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.close {
+  background: #f1f4f9;
+  color: #3d5069;
+  border-radius: 50%;
+  flex: none;
+}
+.dialog-content {
+  padding: 22px var(--pad) var(--pad);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.intro {
+  font-size: 15px;
+  margin-bottom: 17px;
+}
+.scenario-list {
+  display: grid;
+  gap: 7px;
+}
+.scenario-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.35;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+}
+.scenario-list button > svg {
+  margin-left: auto;
+  color: var(--muted);
+  height: 18px;
+  width: 18px;
+}
+.scenario-list strong {
+  letter-spacing: -0.02em;
+  font-weight: 625;
+}
+.scenario-list small {
+  display: block;
+  color: var(--sub);
+  margin-top: 4px;
+}
+.scenario-list button[aria-pressed='true'] {
+  background: var(--pale);
+  border-color: #b4cafa;
+  color: var(--deep);
+}
+.scenario-list button[aria-pressed='true'] > svg {
+  color: inherit;
+  stroke-width: 2.5;
+}
+.scenario-idx {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 600;
+}
+[aria-pressed='true'] .scenario-idx {
+  background: var(--blue);
+  color: #fff;
+}
+.scenario-list button:hover {
+  border-color: #80a1f7;
+}
+.start-over {
+  margin-top: 18px;
+}
+.notice,
+.company,
+.confirm-buttons,
+.selection,
+.data-list > div,
+.pdf-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.notice {
+  line-height: 1.5;
+  font-size: 14px;
+  margin-top: 20px;
+  align-items: flex-start;
+}
+.notice svg {
+  margin-top: 2px;
+  color: var(--blue);
+}
+.copy-company {
+  width: 100%;
+  margin-top: 18px;
+}
+.company p,
+.selection p {
+  margin-top: 2px;
+  font-size: 14px;
+}
+.data-list {
+  margin-top: 13px;
+}
+.data-list > div {
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.data-list > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.data-list dt {
+  color: var(--sub);
+}
+.data-list dd {
+  font-weight: 590;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.confirm-buttons {
+  margin-top: 24px;
+  justify-content: flex-end;
+}
+.history-list > div {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 0 0 23px 4px;
+  line-height: 1.5;
+}
+.history-list > div:not(:last-child)::before {
+  position: absolute;
+  content: '';
+  top: 24px;
+  bottom: 2px;
+  left: 14px;
+  width: 2px;
+  background: #dce5f6;
+}
+.history-list > div.done::before {
+  background: #4876ed;
+}
+.history-list > div:last-child {
+  padding-bottom: 0;
+}
+.history-list h3,
+.selection h3,
+.detail-selection h3 {
+  font-size: 17px;
+  line-height: 1.43;
+  letter-spacing: -0.018em;
+  font-weight: 710;
+}
+.history-list .now h3 {
+  color: var(--blue);
+}
+.history-list p,
+.detail-selection p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.large-product {
+  width: 120px;
+  height: 120px;
+}
+.selection {
+  gap: 20px;
+}
+.selection p {
+  margin: 0 0 4px;
+}
+.detail-selection {
+  margin-top: 20px;
+  background: #f6f8fc;
+  padding: 17px 19px;
+  border-radius: 12px;
+}
+.detail-selection h3 {
+  margin: 10px 0 4px;
+}
+.detail-selection .pending-tag {
+  margin-bottom: 5px;
+}
+.large-modal .dialog-content {
+  padding-top: 0;
+  background: #f3f5f9;
+}
+.pdf-controls {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 16px 0;
+  justify-content: space-between;
+  background: #f3f5f9;
+}
+.pdf-controls .invoice-buttons {
+  margin: 0;
+}
+.pdf-controls .btn {
+  min-height: 44px;
+}
+.preview-note {
+  padding: 0;
+  margin: 0 0 14px;
+  font-size: 14px;
+  background: none;
+  color: var(--sub);
+}
+.paper {
+  background: white;
+  box-shadow: 0 3px 14px #25354d14;
+}
+.paper img {
+  width: 100%;
+  height: auto;
+}
